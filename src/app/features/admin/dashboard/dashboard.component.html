@@ -1,0 +1,53 @@
+<div class="container my-5">
+  <div class="mb-5">
+    <h2 class="fw-bold text-dark"><i class="bi bi-speedometer2"></i> Administrative Control Tower</h2>
+    <p class="text-muted">Centralized operational oversight of your pharmaceutical logistics network operations.</p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="card border-0 bg-primary text-white shadow-sm">
+        <div class="card-body p-4 d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-white-50 uppercase small mb-2 fw-bold">Active Formulary</h6>
+            <h2 class="display-6 fw-bold m-0">{{ totalDrugs }}</h2>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-capsule-raw"></i></div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end py-2 px-4">
+          <a routerLink="/admin/drugs" class="text-white text-decoration-none small">Manage Inventory <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 bg-success text-white shadow-sm">
+        <div class="card-body p-4 d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-white-50 uppercase small mb-2 fw-bold">Registered Suppliers</h6>
+            <h2 class="display-6 fw-bold m-0">{{ totalSuppliers }}</h2>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-truck"></i></div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end py-2 px-4">
+          <a routerLink="/admin/suppliers" class="text-white text-decoration-none small">Manage Partners <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card border-0 bg-warning text-dark shadow-sm">
+        <div class="card-body p-4 d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-dark-50 uppercase small mb-2 fw-bold">Awaiting Verification</h6>
+            <h2 class="display-6 fw-bold m-0">{{ pendingOrders }}</h2>
+          </div>
+          <div class="fs-1 opacity-50"><i class="bi bi-shield-exclamation"></i></div>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-end py-2 px-4">
+          <a routerLink="/admin/orders" class="text-dark text-decoration-none small fw-bold">Open Verifications <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

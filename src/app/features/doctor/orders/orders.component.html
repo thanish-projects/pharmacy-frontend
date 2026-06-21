@@ -1,0 +1,38 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark"><i class="bi bi-receipt"></i> Your Prescription Orders</h2>
+    <div *ngIf="errorMessage" class="alert alert-danger m-0 py-2 px-3 small">{{ errorMessage }}</div>
+  </div>
+
+  <div class="card shadow-sm border">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Order ID</th>
+            <th>Drug ID Reference</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
+            <th>Fulfillment Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of orders">
+            <td class="fw-bold">#{{ o.id }}</td>
+            <td><span class="text-muted">Drug Key:</span> {{ o.drugId }}</td>
+            <td>{{ o.quantity }} units</td>
+            <td class="fw-bold text-dark">${{ o.totalPrice }}</td>
+            <td>
+              <span class="badge px-3 py-2 rounded-pill" [ngClass]="getStatusBadgeClass(o.status)">
+                {{ o.status }}
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="orders.length === 0">
+            <td colspan="5" class="text-center text-muted py-4">You haven't placed any prescription orders yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-sm" style="width: 430px;">
+    <div class="card-body p-4">
+      <h3 class="text-center mb-4 fw-bold text-primary">Create Account</h3>
+      
+      <div *ngIf="successMessage" class="alert alert-success p-2 small">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger p-2 small">{{ errorMessage }}</div>
+      
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Full Name</label>
+          <input type="text" formControlName="name" class="form-control" placeholder="John Doe">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Email Address</label>
+          <input type="email" formControlName="email" class="form-control" placeholder="john@pharmacy.com">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Password</label>
+          <input type="password" formControlName="password" class="form-control" placeholder="••••••••">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label small fw-bold">System Role</label>
+          <select formControlName="role" class="form-select">
+            <option value="DOCTOR">Doctor</option>
+            <option value="ADMIN">Admin / Pharmacist</option>
+          </select>
+        </div>
+        
+        <button type="submit" [disabled]="registerForm.invalid" class="btn btn-primary w-100 mb-3">Register</button>
+      </form>
+      
+      <div class="text-center small">
+        <span>Already have an account? </span>
+        <a routerLink="/login" class="text-decoration-none">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>

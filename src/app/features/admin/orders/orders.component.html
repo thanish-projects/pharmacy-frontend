@@ -1,0 +1,54 @@
+<div class="container my-5">
+  <div class="mb-4">
+    <h2 class="fw-bold text-dark"><i class="bi bi-shield-check"></i> Order Verification Desk</h2>
+    <p class="text-muted">Review incoming doctor prescription orders, verify authenticity status, and issue batch dispatch updates.</p>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert alert-success py-2 px-3 mb-3 small">{{ feedbackMessage }}</div>
+
+  <div class="card shadow-sm border">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Order ID</th>
+            <th>Prescribing Doctor</th>
+            <th>Medicine ID</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+            <th class="text-end">Workflow Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of orders">
+            <td class="fw-bold">#{{ o.id }}</td>
+            <td class="small font-monospace">{{ o.doctorEmail }}</td>
+            <td><code>DRUG-{{ o.drugId }}</code></td>
+            <td>{{ o.quantity }} units</td>
+            <td class="fw-bold text-primary">₹{{ o.totalPrice }}</td>
+            <td>
+              <span class="badge px-2 py-1 rounded-pill" [ngClass]="getStatusBadgeClass(o.status)">
+                {{ o.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-info me-2" *ngIf="o.status === 'PENDING'" (click)="verifyOrder(o.id)">
+                <i class="bi bi-check2-circle"></i> Verify Request
+              </button>
+              <button class="btn btn-sm btn-success" *ngIf="o.status === 'VERIFIED'" (click)="pickupOrder(o.id)">
+                <i class="bi bi-box-arrow-up"></i> Mark Picked Up
+              </button>
+              <span class="text-muted small me-2" *ngIf="o.status === 'PICKED_UP'">
+                <i class="bi bi-check-all text-success"></i> Handed Over
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="orders.length === 0">
+            <td colspan="7" class="text-center text-muted py-4">No active prescription orders are logged inside the database ledger.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark"><i class="bi bi-truck"></i> Manufacturing & Supply Partners</h2>
+    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#supplierModal" (click)="openAddMode()">
+      <i class="bi bi-plus-lg"></i> Register New Partner
+    </button>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert alert-info py-2 px-3 mb-3 small">{{ feedbackMessage }}</div>
+
+  <div class="card shadow-sm border">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Company Name</th>
+            <th>Contact Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of suppliers">
+            <td><code>#SPL-{{ s.id }}</code></td>
+            <td class="fw-bold text-success">{{ s.name }}</td>
+            <td>{{ s.contact }}</td>
+            <td>{{ s.email }}</td>
+            <td class="small text-muted">{{ s.address }}</td>
+            <td class="text-end">
+              <button class="btn btn-outline-secondary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#supplierModal" (click)="openEditMode(s)">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="deleteSupplier(s.id)">
+                <i class="bi bi-trash"></i> Drop
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="suppliers.length === 0">
+            <td colspan="6" class="text-center text-muted py-4">No suppliers registered yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="supplierModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">{{ isEditMode ? 'Modify Partner Details' : 'Register New Partner' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Company Name</label>
+          <input type="text" [(ngModel)]="currentSupplier.name" class="form-control" placeholder="e.g. Acme Pharma">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Contact Number</label>
+          <input type="text" [(ngModel)]="currentSupplier.contact" class="form-control" placeholder="e.g. +1 555-0199">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Email Address</label>
+          <input type="email" [(ngModel)]="currentSupplier.email" class="form-control" placeholder="e.g. supply@acme.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Physical Office Address</label>
+          <textarea [(ngModel)]="currentSupplier.address" class="form-control" rows="2" placeholder="Street, City, State"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" (click)="saveSupplier()" data-bs-dismiss="modal">Save Partner Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
